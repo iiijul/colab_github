@@ -1,7 +1,13 @@
 import html
+from pathlib import Path
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
+
+PITCH_PDF_URL = "https://github.com/iiijul/colab_github/blob/main/docs/Pitch_Deck_Innovation_in_AIction.pdf"
+SUMMARY_PDF_URL = "https://github.com/iiijul/colab_github/blob/main/docs/Executive_Summary_OnePager.pdf"
+PITCH_PDF_PATH = Path(__file__).parent / "docs" / "Pitch_Deck_Innovation_in_AIction.pdf"
+SUMMARY_PDF_PATH = Path(__file__).parent / "docs" / "Executive_Summary_OnePager.pdf"
 
 st.set_page_config(
     page_title="AI-Once, Human-Many — Zero-Cost Data & ML Hub",
@@ -25,6 +31,18 @@ with st.sidebar:
         "dengan biaya **Rp0** tanpa langganan AI berbayar."
     )
     st.caption("Disusun oleh **Julianda Rosyadi** (`iiijul`)")
+    st.divider()
+    st.markdown("### :material/slideshow: Dokumen Pitch & Ringkasan")
+    st.link_button(":material/picture_as_pdf: Buka Pitch Deck (PDF)", PITCH_PDF_URL, use_container_width=True)
+    if PITCH_PDF_PATH.exists():
+        st.download_button(
+            ":material/download: Unduh Pitch Deck (PDF)",
+            data=PITCH_PDF_PATH.read_bytes(),
+            file_name="Pitch_Deck_Innovation_in_AIction.pdf",
+            mime="application/pdf",
+            use_container_width=True,
+        )
+    st.link_button(":material/description: Executive Summary (1 Hal.)", SUMMARY_PDF_URL, use_container_width=True)
 
 THEMES = {
     "light": {
@@ -272,6 +290,7 @@ MODULES = [
         "domain": "Retail & E-Commerce",
         "ml_type": "Regresi",
         "repo": "streamlit_app",
+        "live_url": "https://superstore-jul.streamlit.app/",
         "title": "Superstore Profit Analytics & Margin Predictor",
         "dataset": "vivek468/superstore-dataset-final (9.994 transaksi, 21 kolom)",
         "model": "Random Forest Regressor (Target: Profit Margin)",
@@ -283,6 +302,7 @@ MODULES = [
         "domain": "HR / Manajemen SDM",
         "ml_type": "Klasifikasi",
         "repo": "analisissdmjul",
+        "live_url": "https://hranalysisjul.streamlit.app/",
         "title": "IBM HR Analytics & Attrition Risk Predictor",
         "dataset": "pavansubhasht/ibm-hr-analytics-attrition-dataset (1.470 karyawan, 16,1% resign)",
         "model": "Random Forest (Threshold 0.40 · Stratified 5-Fold CV)",
@@ -294,6 +314,7 @@ MODULES = [
         "domain": "Kesehatan & Asuransi",
         "ml_type": "Regresi",
         "repo": "medicalcost-jul",
+        "live_url": "https://medicalcost-jul.streamlit.app/",
         "title": "Medical Cost Analytics & Insurance Charge Predictor",
         "dataset": "mirichoi0218/insurance (1.338 → 1.337 peserta unik)",
         "model": "Gradient Boosting Regressor (max_depth=3 · 5-Model Benchmark)",
@@ -305,6 +326,7 @@ MODULES = [
         "domain": "Keuangan Korporasi",
         "ml_type": "Klasifikasi",
         "repo": "cashmanagement-jul",
+        "live_url": "https://cashmanagement-jul.streamlit.app/",
         "title": "Corporate Liquidity & Cash Flow Risk Analytics",
         "dataset": "fedesoriano/company-bankruptcy-prediction (6.819 perusahaan, 3,23% distress)",
         "model": "Logistic Regression + QuantileTransformer (5-Model Benchmark)",
@@ -380,10 +402,16 @@ st.markdown(
 )
 
 k1, k2, k3, k4 = st.columns(4)
-k1.metric("Modul Proof of Concept", "4 Domain", delta="Retail · HR · Kesehatan · Keuangan", delta_color="off")
+k1.metric("Modul Proof of Concept", "4 Live Apps", delta="Retail · HR · Kesehatan · Keuangan", delta_color="off")
 k2.metric("Biaya Pengguna Akhir", "Rp0 / bulan", delta="Tanpa langganan AI & 0 install lokal", delta_color="off")
 k3.metric("Efisiensi Skill Compounding", "5 → 4 → 1", delta="Commit perbaikan hingga One-Shot", delta_color="off")
 k4.metric("Risiko Halusinasi Runtime", "0%", delta="Artefak deterministik teraudit", delta_color="off")
+
+st.markdown("")
+doc_c1, doc_c2, doc_c3 = st.columns([2, 2, 2])
+doc_c1.link_button(":material/picture_as_pdf: Pitch Deck (PDF 8 Slide)", PITCH_PDF_URL, type="primary", use_container_width=True)
+doc_c2.link_button(":material/description: Executive Summary (PDF 1 Hal.)", SUMMARY_PDF_URL, use_container_width=True)
+doc_c3.link_button(":material/code: GitHub Portal Hub", "https://github.com/iiijul/colab_github", use_container_width=True)
 
 st.markdown("<br>", unsafe_allow_html=True)
 
@@ -443,10 +471,12 @@ with tab1:
                     """,
                     unsafe_allow_html=True,
                 )
-                b1, b2, b3 = st.columns(3)
-                b1.link_button(":material/play_circle: Open in Colab", colab_url, use_container_width=True)
-                b2.link_button(":material/description: Panduan PDF", pdf_url, use_container_width=True)
-                b3.link_button(":material/code: GitHub Repo", repo_url, use_container_width=True)
+                r1a, r1b = st.columns(2)
+                r1a.link_button(":material/open_in_new: Buka Live App", mod["live_url"], type="primary", use_container_width=True)
+                r1b.link_button(":material/play_circle: Open in Colab", colab_url, use_container_width=True)
+                r2a, r2b = st.columns(2)
+                r2a.link_button(":material/description: Panduan PDF", pdf_url, use_container_width=True)
+                r2b.link_button(":material/code: GitHub Repo", repo_url, use_container_width=True)
                 st.markdown("<br>", unsafe_allow_html=True)
 
 # ---------------------------------------------------------------------------

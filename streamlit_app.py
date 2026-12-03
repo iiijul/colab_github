@@ -127,6 +127,120 @@ st.markdown(
         color: var(--text);
     }}
 
+    /* Inline code contrast in Light & Dark Mode */
+    code {{
+        background-color: var(--surface-alt) !important;
+        color: var(--primary) !important;
+        border: 1px solid var(--border) !important;
+        padding: 1px 6px !important;
+        border-radius: 5px !important;
+        font-size: 0.85em !important;
+    }}
+
+    /* Primary buttons (st.link_button / st.button / st.download_button with type="primary") */
+    [data-testid="stBaseLinkButton-primary"],
+    [data-testid="stLinkButton"] a[data-testid*="primary"],
+    [data-testid="stLinkButton"] a[kind="primary"],
+    [data-testid="stBaseButton-primary"],
+    button[kind="primary"] {{
+        background-color: #2563EB !important;
+        border: 1px solid #2563EB !important;
+        color: #FFFFFF !important;
+    }}
+    [data-testid="stBaseLinkButton-primary"] *,
+    [data-testid="stLinkButton"] a[data-testid*="primary"] *,
+    [data-testid="stLinkButton"] a[kind="primary"] *,
+    [data-testid="stBaseButton-primary"] *,
+    button[kind="primary"] * {{
+        color: #FFFFFF !important;
+    }}
+    [data-testid="stBaseLinkButton-primary"]:hover,
+    [data-testid="stLinkButton"] a[data-testid*="primary"]:hover,
+    [data-testid="stLinkButton"] a[kind="primary"]:hover,
+    [data-testid="stBaseButton-primary"]:hover,
+    button[kind="primary"]:hover {{
+        background-color: #1D4ED8 !important;
+        border-color: #1D4ED8 !important;
+    }}
+
+    /* Secondary buttons (st.link_button / st.download_button / st.button) */
+    [data-testid="stBaseLinkButton-secondary"],
+    [data-testid="stLinkButton"] a[data-testid*="secondary"],
+    [data-testid="stLinkButton"] a:not([data-testid*="primary"]):not([kind="primary"]),
+    [data-testid="stBaseButton-secondary"],
+    [data-testid="stDownloadButton"] button,
+    button[kind="secondary"] {{
+        background-color: var(--surface-alt) !important;
+        border: 1px solid var(--border) !important;
+        color: var(--text) !important;
+    }}
+    [data-testid="stBaseLinkButton-secondary"] *,
+    [data-testid="stLinkButton"] a[data-testid*="secondary"] *,
+    [data-testid="stLinkButton"] a:not([data-testid*="primary"]):not([kind="primary"]) *,
+    [data-testid="stBaseButton-secondary"] *,
+    [data-testid="stDownloadButton"] button *,
+    button[kind="secondary"] * {{
+        color: var(--text) !important;
+    }}
+    [data-testid="stBaseLinkButton-secondary"]:hover,
+    [data-testid="stLinkButton"] a[data-testid*="secondary"]:hover,
+    [data-testid="stLinkButton"] a:not([data-testid*="primary"]):not([kind="primary"]):hover,
+    [data-testid="stBaseButton-secondary"]:hover,
+    [data-testid="stDownloadButton"] button:hover,
+    button[kind="secondary"]:hover {{
+        background-color: var(--primary-soft) !important;
+        border-color: var(--primary) !important;
+    }}
+
+    /* Metric delta badge contrast in Light & Dark Mode */
+    [data-testid="stMetricDelta"] {{
+        background-color: var(--surface-alt) !important;
+        color: var(--muted) !important;
+        border-radius: 999px !important;
+        padding: 2px 8px !important;
+    }}
+    [data-testid="stMetricDelta"] * {{
+        color: var(--muted) !important;
+    }}
+
+    /* Tabs, Selectbox, NumberInput, Sliders in Dark & Light Mode */
+    [data-testid="stTabs"] button[role="tab"] {{
+        color: var(--muted) !important;
+    }}
+    [data-testid="stTabs"] button[role="tab"][aria-selected="true"],
+    [data-testid="stTabs"] button[role="tab"][aria-selected="true"] * {{
+        color: var(--primary) !important;
+    }}
+    [data-baseweb="select"] > div,
+    [data-baseweb="input"] > div,
+    [data-baseweb="base-input"] {{
+        background-color: var(--surface) !important;
+        border-color: var(--border) !important;
+        color: var(--text) !important;
+    }}
+    [data-baseweb="select"] *,
+    [data-baseweb="input"] input {{
+        color: var(--text) !important;
+        -webkit-text-fill-color: var(--text) !important;
+    }}
+    [data-baseweb="popover"] [data-baseweb="menu"],
+    [data-baseweb="popover"] ul {{
+        background-color: var(--surface) !important;
+        border: 1px solid var(--border) !important;
+    }}
+    [data-baseweb="popover"] li {{
+        background-color: var(--surface) !important;
+        color: var(--text) !important;
+    }}
+    [data-baseweb="popover"] li:hover {{
+        background-color: var(--primary-soft) !important;
+    }}
+    [data-testid="stSliderTickBarMin"],
+    [data-testid="stSliderTickBarMax"],
+    [data-testid="stThumbValue"] {{
+        color: var(--text) !important;
+    }}
+
     .hero-box {{
         background: var(--surface);
         border: 1px solid var(--border);

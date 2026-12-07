@@ -1,13 +1,7 @@
 import html
-from pathlib import Path
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
-
-PITCH_PDF_URL = "https://github.com/iiijul/colab_github/blob/main/docs/Pitch_Deck_Innovation_in_AIction.pdf"
-SUMMARY_PDF_URL = "https://github.com/iiijul/colab_github/blob/main/docs/Executive_Summary_OnePager.pdf"
-PITCH_PDF_PATH = Path(__file__).parent / "docs" / "Pitch_Deck_Innovation_in_AIction.pdf"
-SUMMARY_PDF_PATH = Path(__file__).parent / "docs" / "Executive_Summary_OnePager.pdf"
 
 st.set_page_config(
     page_title="AI-Once, Human-Many — Zero-Cost Data & ML Hub",
@@ -31,18 +25,7 @@ with st.sidebar:
         "dengan biaya **Rp0** tanpa langganan AI berbayar."
     )
     st.caption("Disusun oleh **Julianda Rosyadi** (`iiijul`)")
-    st.divider()
-    st.markdown("### :material/slideshow: Dokumen Pitch & Ringkasan")
-    st.link_button(":material/picture_as_pdf: Buka Pitch Deck (PDF)", PITCH_PDF_URL, use_container_width=True)
-    if PITCH_PDF_PATH.exists():
-        st.download_button(
-            ":material/download: Unduh Pitch Deck (PDF)",
-            data=PITCH_PDF_PATH.read_bytes(),
-            file_name="Pitch_Deck_Innovation_in_AIction.pdf",
-            mime="application/pdf",
-            use_container_width=True,
-        )
-    st.link_button(":material/description: Executive Summary (1 Hal.)", SUMMARY_PDF_URL, use_container_width=True)
+    st.link_button(":material/code: GitHub Portal Hub", "https://github.com/iiijul/colab_github", use_container_width=True)
 
 THEMES = {
     "light": {
@@ -520,12 +503,6 @@ k1.metric("Modul Proof of Concept", "4 Live Apps", delta="Retail · HR · Keseha
 k2.metric("Biaya Pengguna Akhir", "Rp0 / bulan", delta="Tanpa langganan AI & 0 install lokal", delta_color="off")
 k3.metric("Efisiensi Skill Compounding", "5 → 4 → 1", delta="Commit perbaikan hingga One-Shot", delta_color="off")
 k4.metric("Risiko Halusinasi Runtime", "0%", delta="Artefak deterministik teraudit", delta_color="off")
-
-st.markdown("")
-doc_c1, doc_c2, doc_c3 = st.columns([2, 2, 2])
-doc_c1.link_button(":material/picture_as_pdf: Pitch Deck (PDF 8 Slide)", PITCH_PDF_URL, type="primary", use_container_width=True)
-doc_c2.link_button(":material/description: Executive Summary (PDF 1 Hal.)", SUMMARY_PDF_URL, use_container_width=True)
-doc_c3.link_button(":material/code: GitHub Portal Hub", "https://github.com/iiijul/colab_github", use_container_width=True)
 
 st.markdown("<br>", unsafe_allow_html=True)
 

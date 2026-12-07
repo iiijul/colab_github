@@ -3,8 +3,6 @@
 Portal terpadu yang mendemonstrasikan pola **Asymmetric AI Leverage (*Build with Agentic AI Once, Replicate by Humans at Rp0 Forever*)**: memanfaatkan Agentic AI + *Reusable Skill* (`SKILL.md`) di sisi pengajar/kreator agar siapa pun—termasuk pengguna awam tanpa langganan AI berbayar dan tanpa instalasi Python lokal—dapat belajar *end-to-end* Data Science & Machine Learning hingga *deploy* web app gratis di Streamlit Community Cloud.
 
 [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://colabgithuuub.streamlit.app/)
-[![Pitch Deck PDF](https://img.shields.io/badge/Pitch%20Deck-PDF%20(8%20Slide)-2563EB?style=flat&logo=adobeacrobatreader&logoColor=white)](https://github.com/iiijul/colab_github/blob/main/docs/Pitch_Deck_Innovation_in_AIction.pdf)
-[![Executive Summary PDF](https://img.shields.io/badge/Executive%20Summary-PDF%20(1%20Hal)-059669?style=flat&logo=adobeacrobatreader&logoColor=white)](https://github.com/iiijul/colab_github/blob/main/docs/Executive_Summary_OnePager.pdf)
 
 **Live Portal Hub:** https://colabgithuuub.streamlit.app/
 
